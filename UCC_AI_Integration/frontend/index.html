@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Final Inspection Report Generator</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="background-elements">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+    </div>
+
+    <div class="container">
+        <header>
+            <div class="logo">ABC</div>
+            <h1>Inspection Report Generator</h1>
+            <p>Fill out the form below to automatically generate the Final Inspection Report Excel file with your extracted dimensions.</p>
+        </header>
+
+        <!-- Saved Dimensions Banner from PDF Viewer -->
+        <div class="inspection-data-banner" id="inspectionBanner">
+            <div class="banner-info">
+                <span class="banner-icon">📋</span>
+                <div>
+                    <strong id="bannerTitle">Inspection Dimensions Loaded</strong>
+                    <div id="bannerSub" class="banner-sub">0 dimensions loaded from PDF Viewer</div>
+                </div>
+            </div>
+            <a href="pdf_viewer.html" class="btn-back-viewer">➜ Go to PDF Viewer</a>
+        </div>
+
+        <form id="reportForm">
+            <div class="form-grid">
+                <div class="form-group">
+                    <label for="report_no">Report No.</label>
+                    <input type="text" id="report_no" name="report_no" placeholder="e.g. REP-2023-001" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="date">Date</label>
+                    <input type="date" id="date" name="date" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="project_no">Project / PO / JO No.</label>
+                    <input type="text" id="project_no" name="project_no" placeholder="e.g. PRJ-9992" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="qty_id_no">Qty / ID No.</label>
+                    <input type="text" id="qty_id_no" name="qty_id_no" placeholder="e.g. 50 (ID: A-12)" required>
+                </div>
+
+                <div class="form-group full-width">
+                    <label for="description">Description</label>
+                    <textarea id="description" name="description" rows="2" placeholder="Brief description of the item"
+                        required></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="item_type">Type of Item</label>
+                    <div class="select-wrapper">
+                        <select id="item_type" name="item_type" required>
+                            <option value="" disabled selected>Select an item type...</option>
+                            <option value="Casting">Casting</option>
+                            <option value="Fabrication">Fabrication</option>
+                            <option value="Machining">Machining</option>
+                            <option value="Assembly">Assembly</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="dgr_no">DGR No. / PT No.</label>
+                    <input type="text" id="dgr_no" name="dgr_no" placeholder="e.g. DGR-402" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="ucc_drg_no">UCC DRG. No.</label>
+                    <input type="text" id="ucc_drg_no" name="ucc_drg_no" placeholder="e.g. DRG-70086" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="form_no">FORM No.</label>
+                    <input type="text" id="form_no" name="form_no" placeholder="e.g. QA/03" value="QA/03" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="rev">REV</label>
+                    <input type="text" id="rev" name="rev" placeholder="e.g. 2" value="2" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="sheet">SHEET</label>
+                    <input type="text" id="sheet" name="sheet" placeholder="e.g. 1 OF 1" value="1 OF 1" required>
+                </div>
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" id="generateBtn" class="btn-primary">
+                    <span class="btn-text">Generate Excel Report</span>
+                    <span class="btn-loader" style="display: none;">
+                        <svg class="spinner" viewBox="0 0 50 50">
+                            <circle class="path" cx="25" cy="25" r="20" fill="none" stroke-width="5"></circle>
+                        </svg>
+                    </span>
+                </button>
+            </div>
+
+            <div id="statusMessage" class="status-message"></div>
+        </form>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

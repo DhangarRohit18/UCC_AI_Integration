@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PDF Snipping & Multi-Line OCR Extractor</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="pdf_viewer.css">
+    <!-- PDF.js library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+    <script>
+        pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+    </script>
+</head>
+<body>
+    <!-- Floating Collapse / Expand Toggle Button -->
+    <button id="toggleSidebar" class="sidebar-toggle" title="Toggle Sidebar (Collapse / Expand)">
+        <span id="toggleIcon">◀</span>
+    </button>
+
+    <div class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <div class="logo">OCR Tool</div>
+            <button id="closeSidebarBtn" class="btn-close-sidebar" title="Collapse Sidebar">◀</button>
+        </div>
+        
+        <div class="control-group">
+            <label class="btn-upload">
+                Upload PDF
+                <input type="file" id="pdfUpload" accept="application/pdf" style="display: none;">
+            </label>
+        </div>
+
+        <!-- Document Unit Badge -->
+        <div class="unit-badge-container" id="unitBadgeContainer" style="display: none;">
+            <div class="unit-badge">
+                <span class="unit-label">Dimension Unit:</span>
+                <strong id="activeUnitDisplay" class="unit-val">Inches (in)</strong>
+            </div>
+            <button id="changeUnitBtn" class="btn-text-small" title="Change Unit">Change</button>
+        </div>
+
+        <div class="control-group" id="pageControls" style="display: none;">
+            <button id="prevPage">Prev</button>
+            <span id="pageInfo">Page: <span id="pageNum"></span> / <span id="pageCount"></span></span>
+            <button id="nextPage">Next</button>
+        </div>
+
+        <div class="control-group zoom-controls" id="zoomControls" style="display: none;">
+            <button id="zoomOut" title="Zoom Out">−</button>
+            <span id="zoomLevel">150%</span>
+            <button id="zoomIn" title="Zoom In">+</button>
+        </div>
+
+        <!-- Characteristic Checkpoint Dropdown (In Sidebar) -->
+        <div class="control-group checkpoint-group">
+            <label for="checkpointSelect">Characteristic Checkpoint</label>
+            <div class="select-wrapper">
+                <select id="checkpointSelect">
+                    <option value="" disabled selected>Select checkpoint...</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- OCR Engine Selector -->
+        <div class="control-group checkpoint-group">
+            <label for="ocrEngineSelect">OCR Engine</label>
+            <div class="select-wrapper">
+                <select id="ocrEngineSelect">
+                    <option value="auto" selected>Auto (Qwen3-VL + Fallback)</option>
+                    <option value="ollama">Qwen3-VL 2B (Local LLM)</option>
+                    <option value="paddle">PaddleOCR</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="instructions" id="instructions">
+            Upload a PDF, then click and drag on the document to draw a box around any single-line or multi-line text to extract.
+        </div>
+
+        <!-- Extraction Result Box -->
+        <div class="result-box" id="resultBox" style="display: none;">
+            <div class="result-header">
+                <h3>Extraction Result</h3>
+                <button id="copyBtn" class="btn-copy" title="Copy to clipboard">Copy</button>
+            </div>
+            <div id="loader" class="loader" style="display: none;"></div>
+            <div id="engineBadge" class="engine-badge" style="display: none;"></div>
+            <textarea id="extractedText" rows="4" placeholder="Extracted text will appear here..."></textarea>
+            
+            <div class="dim-unit-row">
+                <label for="dimensionUnitSelect">Dimension Unit</label>
+                <div class="select-wrapper">
+                    <select id="dimensionUnitSelect">
+                        <option value="inches">Inches (in)</option>
+                        <option value="mm">Millimeters (mm)</option>
+                        <option value="feet">Feet (ft)</option>
+                        <option value="cm">Centimeters (cm)</option>
+                        <option value="m">Meters (m)</option>
+                    </select>
+                </div>
+            </div>
+
+            <button id="saveDimensionBtn" class="btn-save-dim">
+                <span>➕ Save Dimension to List</span>
+            </button>
+        </div>
+
+        <!-- Saved Dimensions List Section -->
+        <div class="saved-section" id="savedSection">
+            <div class="saved-header">
+                <h3>Saved Dimensions (<span id="savedCount">0</span>)</h3>
+                <button id="clearAllBtn" class="btn-text-small" title="Clear all saved dimensions">Clear All</button>
+            </div>
+            <div class="saved-list" id="savedList">
+                <div class="saved-empty">No dimensions saved yet. Snip text and click "Save Dimension".</div>
+            </div>
+
+            <!-- Action Buttons: Download Ballooned Image & Generate Report -->
+            <div class="saved-actions-grid">
+                <button id="downloadBalloonedBtn" class="btn-download-image" title="Download current drawing page with all numbered balloons as a high-resolution PNG image">
+                    <span>📥 Download Ballooned Image</span>
+                </button>
+                <button id="goToReportBtn" class="btn-generate-report" title="Proceed to Final Report Form">
+                    <span>Generate Report ➜</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="main-content" id="mainContent">
+        <div class="canvas-container" id="canvasContainer">
+            <canvas id="pdfCanvas"></canvas>
+            <canvas id="overlayCanvas"></canvas>
+        </div>
+    </div>
+
+    <!-- PDF Upload Modal (Popup) -->
+    <div class="modal-overlay" id="uploadModal" style="display: none;">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h2>PDF Setup & Preview</h2>
+                <button class="modal-close" id="modalCloseBtn">&times;</button>
+            </div>
+            
+            <div class="modal-body">
+                <div class="preview-container">
+                    <div class="preview-header">Sheet Preview (Page 1)</div>
+                    <div class="preview-canvas-wrapper">
+                        <canvas id="modalPreviewCanvas"></canvas>
+                        <div id="modalPreviewLoader" class="loader"></div>
+                    </div>
+                    <div class="file-meta" id="modalFileMeta">File: <span id="modalFileName">document.pdf</span> (<span id="modalPageCount">1</span> pages)</div>
+                </div>
+
+                <div class="modal-settings">
+                    <div class="form-field">
+                        <label for="modalUnitSelect">PDF Values / Dimensions are in:</label>
+                        <div class="select-wrapper">
+                            <select id="modalUnitSelect">
+                                <option value="Inches (in)" selected>Inches (in)</option>
+                                <option value="Millimeters (mm)">Millimeters (mm)</option>
+                                <option value="Feet (ft)">Feet (ft)</option>
+                            </select>
+                        </div>
+                        <p class="field-hint">Specify whether the dimensions in this drawing sheet are in Millimeters (mm) or Inches.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="modal-footer">
+                <button class="btn-cancel" id="modalCancelBtn">Cancel</button>
+                <button class="btn-confirm" id="modalConfirmBtn">Confirm & Open Document</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="pdf_viewer.js"></script>
+</body>
+</html>

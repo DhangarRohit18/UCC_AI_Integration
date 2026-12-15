@@ -1,0 +1,89 @@
+{
+  "inspectionData": [
+    {
+      "srNo": 1,
+      "characteristicCheckPoint": "Bore Diameter",
+      "requiredDimension": {
+        "inches": "2.500",
+        "tolerance": "+/- 0.005",
+        "mm": "63.50",
+        "toleranceMm": "+/- 0.13"
+      },
+      "measuredDimensions": {
+        "SR-01": "2.502",
+        "SR-02": "2.501",
+        "SR-03": "2.500",
+        "SR-04": "2.499",
+        "SR-05": "2.503"
+      }
+    },
+    {
+      "srNo": 2,
+      "characteristicCheckPoint": "Outer Flange OD",
+      "requiredDimension": {
+        "inches": "5.000",
+        "tolerance": "+/- 0.010",
+        "mm": "127.00",
+        "toleranceMm": "+/- 0.25"
+      },
+      "measuredDimensions": {
+        "SR-01": "5.004",
+        "SR-02": "4.998",
+        "SR-03": "5.001",
+        "SR-04": "5.002",
+        "SR-05": "4.995"
+      }
+    },
+    {
+      "srNo": 3,
+      "characteristicCheckPoint": "Overall Length",
+      "requiredDimension": {
+        "inches": "8.250",
+        "tolerance": "+/- 0.015",
+        "mm": "209.55",
+        "toleranceMm": "+/- 0.38"
+      },
+      "measuredDimensions": {
+        "SR-01": "8.255",
+        "SR-02": "8.248",
+        "SR-03": "8.251",
+        "SR-04": "8.260",
+        "SR-05": "8.245"
+      }
+    },
+    {
+      "srNo": 4,
+      "characteristicCheckPoint": "Thread Pitch",
+      "requiredDimension": {
+        "inches": "0.050",
+        "tolerance": "+/- 0.001",
+        "mm": "1.27",
+        "toleranceMm": "+/- 0.02"
+      },
+      "measuredDimensions": {
+        "SR-01": "0.050",
+        "SR-02": "0.051",
+        "SR-03": "0.050",
+        "SR-04": "0.049",
+        "SR-05": "0.050"
+      }
+    },
+    {
+      "srNo": 5,
+      "characteristicCheckPoint": "Surface Roughness",
+      "requiredDimension": {
+        "inches": "32 Ra",
+        "tolerance": "MAX",
+        "mm": "0.8 Ra",
+        "toleranceMm": "MAX"
+      },
+      "measuredDimensions": {
+        "SR-01": "28 Ra",
+        "SR-02": "30 Ra",
+        "SR-03": "25 Ra",
+        "SR-04": "31 Ra",
+        "SR-05": "29 Ra"
+      }
+    }
+  ]
+}

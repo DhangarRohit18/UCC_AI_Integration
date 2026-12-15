@@ -1,0 +1,9 @@
+fastapi
+uvicorn
+openpyxl
+pydantic
+paddlepaddle
+paddleocr
+opencv-python-headless
+python-multipart
+requests

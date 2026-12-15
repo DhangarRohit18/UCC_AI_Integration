@@ -1,0 +1,15 @@
+# Python virtual environments
+**/.venv/
+
+# Python cache and compiled files
+__pycache__/
+*.py[cod]
+
+# Environment and editor files
+.env
+.idea/
+.vscode/
+
+# Operating system files
+.DS_Store
+Thumbs.db

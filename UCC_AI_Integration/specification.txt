@@ -1,0 +1,1 @@
+["Boss thickness", "Center Distance", "Cut Section", "Depth", "Dimension", "Diameter", "Drill Depth", "Flatness of Ø 11 top Plane", "Radius", "Surface Roughness of top plane of boss Ø 11", "Tapp Depth", "Tapping", "Notes"]
